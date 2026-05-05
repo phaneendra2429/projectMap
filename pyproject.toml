@@ -1,0 +1,26 @@
+[project]
+name = "project-map"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "phaneendra2429", email = "phaneendraganji3@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "httpx>=0.28.1",
+    "rich>=15.0.0",
+    "starlette>=1.0.0",
+    "tree-sitter>=0.25.2",
+    "tree-sitter-javascript>=0.25.0",
+    "tree-sitter-typescript>=0.23.2",
+    "typer>=0.25.1",
+    "uvicorn>=0.46.0",
+]
+
+[project.scripts]
+project-map = "project_map.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.9.10,<0.10.0"]
+build-backend = "uv_build"

@@ -1,0 +1,176 @@
+:root {
+  color-scheme: light dark;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+.app {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  border-bottom: 1px solid color-mix(in oklab, CanvasText 18%, Canvas);
+}
+
+.brand {
+  font-weight: 700;
+}
+
+.meta code {
+  font-size: 12px;
+}
+
+.body {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  min-height: 0;
+}
+
+.graphPane {
+  position: relative;
+  min-height: 0;
+}
+
+.cy {
+  width: 100%;
+  height: 100%;
+}
+
+.banner {
+  position: absolute;
+  z-index: 2;
+  left: 12px;
+  right: 12px;
+  top: 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid color-mix(in oklab, CanvasText 25%, Canvas);
+  background: color-mix(in oklab, Canvas 90%, CanvasText);
+}
+
+.banner.error {
+  border-color: #e03131;
+}
+
+.inspector {
+  border-left: 1px solid color-mix(in oklab, CanvasText 18%, Canvas);
+  padding: 12px;
+  overflow: auto;
+}
+
+.inspector h2 {
+  margin: 0 0 10px;
+  font-size: 16px;
+}
+
+.inspector h3 {
+  margin: 14px 0 8px;
+  font-size: 13px;
+}
+
+.muted {
+  color: color-mix(in oklab, CanvasText 65%, Canvas);
+  font-size: 13px;
+}
+
+.kv {
+  display: grid;
+  grid-template-columns: 92px 1fr;
+  gap: 8px;
+  align-items: start;
+  margin: 8px 0;
+}
+
+.k {
+  font-size: 12px;
+  color: color-mix(in oklab, CanvasText 70%, Canvas);
+}
+
+.v {
+  font-size: 12px;
+  word-break: break-all;
+}
+
+.mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  word-break: break-all;
+}
+
+.list {
+  margin: 8px 0 0;
+  padding-left: 18px;
+}
+
+.list.tight {
+  margin-top: 6px;
+}
+
+.list.tight li {
+  margin: 4px 0;
+}
+
+.subh {
+  margin: 12px 0 4px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.helpLine {
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.small {
+  font-size: 12px;
+}
+
+.blockindent {
+  display: block;
+  margin-top: 2px;
+  margin-left: 8px;
+}
+
+.footnote {
+  margin-top: 10px;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.btn {
+  border: 1px solid color-mix(in oklab, CanvasText 25%, Canvas);
+  background: color-mix(in oklab, Canvas 92%, CanvasText);
+  border-radius: 8px;
+  padding: 8px 10px;
+  cursor: pointer;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.aiOut {
+  margin-top: 10px;
+  white-space: pre-wrap;
+  font-size: 12px;
+  line-height: 1.45;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid color-mix(in oklab, CanvasText 18%, Canvas);
+  background: color-mix(in oklab, Canvas 94%, CanvasText);
+}
