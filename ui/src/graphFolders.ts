@@ -18,6 +18,16 @@ export function posixDirname(pathPosix: string): string {
   return p.slice(0, i);
 }
 
+/** Prefix chain dirs for a leaf directory, e.g. "src/a" → ["src", "src/a"]. Empty path → [] */
+export function dirPathPrefixes(leafDirPosix: string): string[] {
+  const parts = leafDirPosix.replaceAll("\\", "/").trim().split("/").filter(Boolean);
+  const out: string[] = [];
+  for (let i = 1; i <= parts.length; i++) {
+    out.push(parts.slice(0, i).join("/"));
+  }
+  return out;
+}
+
 /** Directory path (POSIX, no trailing slash) for grouping this graph node inside a compound. */
 export function leafContainingDir(n: GraphNodeLite): string {
   if (n.type === "file") {

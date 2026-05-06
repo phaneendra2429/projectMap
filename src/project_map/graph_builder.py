@@ -6,18 +6,30 @@ import posixpath
 from pathlib import Path
 
 from project_map.parser import ParsedFile
+
+
 def _try_candidates(stem: str, file_set: set[str]) -> str | None:
-    """stem is posix path without guaranteed extension."""
-    if stem in file_set:
-        return stem
-    for ext in (".ts", ".tsx", ".js", ".jsx", ".py"):
-        c = f"{stem}{ext}"
-        if c in file_set:
-            return c
-    for ext in (".ts", ".tsx", ".js", ".jsx", ".py"):
-        c = f"{stem}/index{ext}"
-        if c in file_set:
-            return c
+    """
+    Map a slash-separated module stem to a scanned path.
+
+    Tries the stem as-is and under ``src/`` (PEP 517 src layout), with common
+    extensions and ``index.*`` directory entries.
+    """
+    stems: list[str] = [stem]
+    if not stem.startswith("src/"):
+        stems.append(f"src/{stem}")
+
+    for base in stems:
+        if base in file_set:
+            return base
+        for ext in (".ts", ".tsx", ".js", ".jsx", ".py"):
+            c = f"{base}{ext}"
+            if c in file_set:
+                return c
+        for ext in (".ts", ".tsx", ".js", ".jsx", ".py"):
+            c = f"{base}/index{ext}"
+            if c in file_set:
+                return c
     return None
 
 

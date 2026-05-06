@@ -21,8 +21,26 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 12px;
   padding: 10px 12px;
   border-bottom: 1px solid color-mix(in oklab, CanvasText 18%, Canvas);
+}
+
+.topbarControls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+  justify-content: flex-end;
+}
+
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  cursor: pointer;
+  user-select: none;
 }
 
 .brand {
@@ -162,6 +180,57 @@ body {
 .btn:disabled {
   opacity: 0.6;
   cursor: not-allowed;
+}
+
+.startHere {
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #2f9e66;
+  background: color-mix(in oklab, #51cf66 18%, Canvas);
+}
+
+.startHereTitle {
+  font-weight: 700;
+  font-size: 13px;
+  color: #18642d;
+}
+
+.startHereBody {
+  margin: 6px 0 0;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.insight {
+  margin: 6px 0 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: color-mix(in oklab, CanvasText 92%, Canvas);
+}
+
+.btnRow {
+  margin-top: 8px;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.linkish {
+  border: none;
+  background: none;
+  padding: 0;
+  margin: 6px 0 0;
+  font: inherit;
+  color: CanvasText;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.linkish:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  text-decoration: none;
 }
 
 .aiOut {

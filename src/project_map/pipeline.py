@@ -11,6 +11,7 @@ from project_map.entry_points import collect_entry_points, detect_python_main_fi
 from project_map.execution_info import build_python_execution
 from project_map.graph_builder import build_graph
 from project_map.parser import parse_all
+from project_map.primary_entry import resolve_primary_entry
 from project_map.scanner import scan_repo
 
 
@@ -45,7 +46,12 @@ def run_analyze(
     entry_points = collect_entry_points(root, files)
     main_py = detect_python_main_files(root, files)
     py_exec = build_python_execution(root, files, main_py)
-    meta_out = {"entry_points": entry_points, "python_execution": py_exec}
+    primary, start_reason = resolve_primary_entry(graph, entry_points, py_exec)
+    meta_out: dict = {"entry_points": entry_points, "python_execution": py_exec}
+    if primary is not None:
+        meta_out["primary_entry"] = primary
+    if start_reason is not None:
+        meta_out["start_here_reason"] = start_reason
     (out_dir / "metadata.json").write_text(json.dumps(meta_out, indent=2) + "\n", encoding="utf-8")
 
     con.print("[bold]Writing parsed summary...[/bold]")
